@@ -1,0 +1,92 @@
+# Smartphone classes with Inheritance
+
+class Smartphone:
+    def __init__(self, brand, model, storage_gb, battery_percent=100):
+        self.brand = brand
+        self.model = model
+        self.storage_gb = storage_gb
+        self.battery_percent = battery_percent
+
+    def make_call(self, number):
+        if self.battery_percent <= 0:
+            print("Battery dead! Can't make a call.")
+        else:
+            print(f"Calling {number} from {self.brand} {self.model}...")
+            self.battery_percent -= 1
+
+    def charge(self, amount):
+        self.battery_percent = min(100, self.battery_percent + amount)
+        print(f"Charged to {self.battery_percent}%")
+
+    def info(self):
+        print(f"{self.brand} {self.model} with {self.storage_gb}GB Storage, Battery: {self.battery_percent}%")
+
+
+class AndroidPhone(Smartphone):
+    def __init__(self, brand, model, storage_gb, android_version, battery_percent=100):
+        super().__init__(brand, model, storage_gb, battery_percent)
+        self.android_version = android_version
+
+    def info(self):
+        super().info()
+        print(f"Android Version: {self.android_version}")
+
+    def use_google_services(self):
+        print("Accessing Google Play Store and Google Maps.")
+
+
+class iPhone(Smartphone):
+    def __init__(self, model, storage_gb, ios_version, battery_percent=100):
+        super().__init__("Apple", model, storage_gb, battery_percent)
+        self.ios_version = ios_version
+
+    def info(self):
+        super().info()
+        print(f"iOS Version: {self.ios_version}")
+
+    def use_face_id(self):
+        print("Using Face ID for authentication.")
+
+
+# Vehicle polymorphism example
+
+class Vehicle:
+    def move(self):
+        raise NotImplementedError("Subclasses must implement move() method.")
+
+
+class Car(Vehicle):
+    def move(self):
+        print("Driving the car 🚗")
+
+
+class Plane(Vehicle):
+    def move(self):
+        print("Flying the plane ✈️")
+
+
+# Example usage
+
+if __name__ == "__main__":
+    # Smartphones
+    android_phone = AndroidPhone("Samsung", "Galaxy S21", 256, "Android 13")
+    iphone = iPhone("iPhone 14 Pro", 512, "iOS 17")
+
+    android_phone.info()
+    android_phone.use_google_services()
+    android_phone.make_call("+123456789")
+    android_phone.charge(10)
+
+    print()
+
+    iphone.info()
+    iphone.use_face_id()
+    iphone.make_call("+987654321")
+    iphone.charge(5)
+
+    print("\n--- Vehicles Moving ---")
+
+    # Vehicles moving
+    vehicles = [Car(), Plane()]
+    for vehicle in vehicles:
+        vehicle.move()
